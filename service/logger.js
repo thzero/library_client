@@ -44,14 +44,13 @@ class LoggerService extends Service {
 	}
 
 	exception(clazz, method, ex, correlationId) {
-		ex = (ex === undefined ? null : ex);
+		ex = this._exceptionShape(ex);
 		console.error('ERROR', this._format(clazz, method, null, correlationId), ex);
 		this._remoteLoggerException(clazz, method, ex, correlationId);
 	}
 
 	exception2(ex, correlationId) {
-		ex = (ex === undefined ? null : ex);
-		console.error('ERROR', ex);
+		ex = this._exceptionShape(ex);
 		console.error('ERROR', this._format(null, null, null, correlationId), ex);
 		this._remoteLoggerException(null, null, ex, correlationId);
 	}
@@ -105,6 +104,21 @@ class LoggerService extends Service {
 	warn2(message, data, correlationId) {
 		console.log('WARN', this._format(null, null, message, correlationId), data);
 		this._remoteLogger('WARN', null, null, message, data, correlationId);
+	}
+
+	_exceptionShape(ex) {
+		if ((ex === undefined) || (ex === null))
+			return null;
+		if (typeof ex !== 'object')
+			return { message: String(ex) };
+
+		return {
+			name: ex.name,
+			message: ex.message,
+			stack: ex.stack,
+			code: ex.code,
+			status: ex.response?.status
+		};
 	}
 
 	_format(clazz, method, message, correlationId) {

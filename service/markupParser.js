@@ -6,6 +6,7 @@
 // hljs.registerLanguage('javascript', hljsJavascript)
 
 // import { Remarkable } from 'remarkable'
+import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 
 import Service from '@thzero/library_client/service/index';
@@ -19,6 +20,34 @@ import Service from '@thzero/library_client/service/index';
 const regExpNewLine = new RegExp(/\n*$/g);
 const regExpPrefix = new RegExp(/^<p>/g);
 const regExpSuffix = new RegExp(/<\/p>$/g);
+
+const sanitizeOptions = {
+	USE_PROFILES: { html: true },
+	ADD_ATTR: [ 'target' ]
+};
+
+const htmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' };
+
+let purifier = null;
+
+const getPurifier = () => {
+	if (purifier)
+		return purifier;
+
+	if (typeof window === 'undefined')
+		return null;
+
+	const instance = DOMPurify(window);
+	if (!instance.isSupported)
+		return null;
+
+	instance.addHook('afterSanitizeAttributes', (node) => {
+		if (node.hasAttribute && node.hasAttribute('target'))
+			node.setAttribute('rel', 'noopener noreferrer');
+	});
+	purifier = instance;
+	return purifier;
+};
 
 class MarkupParserService extends Service {
 	constructor() {
@@ -76,7 +105,11 @@ class MarkupParserService extends Service {
 
 	render(correlationId, value) {
 		// return this._parser.render(value)
-		return marked(value);
+		const html = marked.parse(value);
+		const instance = getPurifier();
+		if (!instance)
+			return String(html).replace(/[&<>"']/g, c => htmlEscapes[c]);
+		return instance.sanitize(html, sanitizeOptions);
 	}
 
 	trimResults(correlationId, value) {

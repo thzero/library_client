@@ -207,7 +207,7 @@ class Service {
 	}
 
 	async _validate(correlationId, key, sub, dom, obj, act) {
-		return await this._serviceSecurity.validate(correlationId, key, sub, dom, obj, act);
+		return await this._serviceSecurity.validateEx(correlationId, key, sub, dom, obj, act);
 	}
 }
 

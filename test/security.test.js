@@ -25,7 +25,10 @@ const cases = [
 	[ 'and: needs both, holds both', [ 'admin', 'user' ], [ 'admin', 'user' ], 'and', true ],
 	[ 'and: needs both, holds one', [ 'user' ], [ 'admin', 'user' ], 'and', false ],
 	[ 'object.action role', [ 'user' ], [ 'news.read' ], 'and', true ],
-	[ 'no roles required', [ 'user' ], [], 'and', true ],
+	[ 'no roles required', [ 'user' ], null, 'and', true ],
+	[ 'and: an empty roles list', [ 'user' ], [], 'and', false ],
+	[ 'or: an empty roles list', [ 'user' ], [], 'or', false ],
+	[ 'roles not an array', [ 'user' ], 'user', 'or', false ],
 	[ 'no logical means or', [ 'user' ], [ 'admin', 'user' ], null, true ]
 ];
 
