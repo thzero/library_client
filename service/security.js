@@ -36,8 +36,10 @@ class SecurityService extends Service {
 			return false;
 		if (!(claims && Array.isArray(claims)))
 			return false;
-		if (!roles || !Array.isArray(roles) || (roles.length === 0))
+		if (!roles)
 			return true;
+		if (!Array.isArray(roles))
+			return false;
 
 		if (String.isNullOrEmpty(logical) || (logical !== LibraryCommonConstants.Security.logicalAnd && logical !== LibraryCommonConstants.Security.logicalOr))
 			logical = LibraryCommonConstants.Security.logicalOr;
@@ -75,14 +77,16 @@ class SecurityService extends Service {
 				return false;
 		}
 
-		return (logical === LibraryCommonConstants.Security.logicalAnd);
+		return (logical === LibraryCommonConstants.Security.logicalAnd) && (roles.length > 0);
 	}
 
 	async authorizationCheckRoles(correlationId, user, roles, logical) {
 		if (!user)
 			return false;
-		if (!roles || !Array.isArray(roles) || (roles.length === 0))
+		if (!roles)
 			return true;
+		if (!Array.isArray(roles))
+			return false;
 
 		this._logger.debug('SecurityService', 'authorizationCheckRoles', 'user', user, correlationId);
 		if (!(user && user.roles && Array.isArray(user.roles)))
@@ -127,7 +131,7 @@ class SecurityService extends Service {
 				return false;
 		}
 
-		return (logical === LibraryCommonConstants.Security.logicalAnd);
+		return (logical === LibraryCommonConstants.Security.logicalAnd) && (roles.length > 0);
 	}
 
 	async validate(correlationId, sub, dom, obj, act) {

@@ -19,6 +19,15 @@
     "url": "https://github.com/thzero/library_client/issues"
   },
   "homepage": "https://github.com/thzero/library_client#readme",
+  "files": [
+    "boot/",
+    "data/",
+    "service/",
+    "utility/",
+    "constants.js",
+    "openSource.js",
+    "SECURITY.md"
+  ],
   "scripts": {
     "cli-update": "library-cli --updateversion --pi",
     "test": "vitest run",
@@ -28,6 +37,7 @@
   },
   "dependencies": {
     "@thzero/library_common": "^0.19",
+    "dompurify": "^3.5.0",
     "easy-rbac": "^4.0.0",
     "highlight.js": "^11.12.0",
     "marked": "^18.3.0",
@@ -41,6 +51,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^10",
+    "jsdom": "^31.0.1",
     "vitest": "^5.1.2"
   }
 }
