@@ -56,7 +56,7 @@ class UtilityService extends RestExternalService {
 	}
 
 	async _loggerCommunication(correlationId, content) {
-		return await this._serviceCommunicationRest.post(correlationId, LibraryClientConstants.ExternalKeys.BACKEND, 'utility/logger', content);
+		return await this._serviceCommunicationRest.post(correlationId, LibraryClientConstants.ExternalKeys.BACKEND, 'utility/logger', content, { noRemoteLog: true });
 	}
 
 	async _openSourceCommunication(correlationId) {
