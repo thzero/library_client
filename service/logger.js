@@ -9,6 +9,12 @@ class LoggerService extends Service {
 		super();
 
 		this._serviceUtility = null;
+
+		this._remoteLimit = 30;
+		this._remoteWindow = 60 * 1000;
+		this._remoteWindowStart = 0;
+		this._remoteCount = 0;
+		this._remoteDropped = 0;
 	}
 
 	async init(injector) {
@@ -141,32 +147,70 @@ class LoggerService extends Service {
 	// type first, as every caller passes it. It was declared (clazz, method, type,
 	// ...), so each entry reached the server with the caller's method name as its
 	// type; the server switches on type, matched nothing, and dropped the entry.
+	_remoteAllowed() {
+		const now = Date.now();
+		if ((now - this._remoteWindowStart) >= this._remoteWindow) {
+			const dropped = this._remoteDropped;
+			this._remoteWindowStart = now;
+			this._remoteCount = 0;
+			this._remoteDropped = 0;
+			if (dropped > 0) {
+				this._remoteCount++;
+				this._remoteSend(null, {
+					clazz: 'LoggerService',
+					method: '_remoteAllowed',
+					type: 'WARN',
+					message: `${dropped} remote log entries dropped, over ${this._remoteLimit} a minute.`,
+					data: null,
+					correlationId: null
+				});
+			}
+		}
+
+		if (this._remoteCount >= this._remoteLimit) {
+			this._remoteDropped++;
+			return false;
+		}
+
+		this._remoteCount++;
+		return true;
+	}
+
 	_remoteLogger(type, clazz, method, message, data, correlationId) {
-		const self = this;
-		(async () => {
-			self._serviceUtility.logger(correlationId, {
-				clazz: clazz,
-				method: method,
-				type: type,
-				message: message,
-				data: data,
-				correlationId: correlationId
-			});
-		})();
+		if (!this._remoteAllowed())
+			return;
+
+		this._remoteSend(correlationId, {
+			clazz: clazz,
+			method: method,
+			type: type,
+			message: message,
+			data: data,
+			correlationId: correlationId
+		});
 	}
 
 	_remoteLoggerException(clazz, method, ex, correlationId) {
-		const self = this;
-		(async () => {
-			self._serviceUtility.logger(correlationId, {
-				clazz: clazz,
-				method: method,
-				type: 'EXCEPTION',
-				ex: ex,
-				correlationId: correlationId
-			},
-			correlationId);
-		})();
+		if (!this._remoteAllowed())
+			return;
+
+		this._remoteSend(correlationId, {
+			clazz: clazz,
+			method: method,
+			type: 'EXCEPTION',
+			ex: ex,
+			correlationId: correlationId
+		});
+	}
+
+	_remoteSend(correlationId, content) {
+		if (!this._serviceUtility)
+			return;
+
+		const serviceUtility = this._serviceUtility;
+		Promise.resolve()
+			.then(() => serviceUtility.logger(correlationId, content))
+			.catch(() => {});
 	}
 }
 

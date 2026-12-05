@@ -109,4 +109,43 @@ describe('LoggerService', () => {
 
 		expect(sent).toHaveLength(0);
 	});
+
+	it('caps remote entries per minute and reports what it dropped', async () => {
+		let now = 1000000;
+		vi.spyOn(Date, 'now').mockImplementation(() => now);
+
+		for (let i = 0; i < 50; i++)
+			service.error('Clazz', 'method', 'message ' + i, null, 'cid');
+		await flush();
+
+		expect(sent).toHaveLength(30);
+
+		now += 60 * 1000;
+		service.error('Clazz', 'method', 'later', null, 'cid');
+		await flush();
+
+		expect(sent).toHaveLength(32);
+		expect(sent[30]).toMatchObject({ type: 'WARN', message: '20 remote log entries dropped, over 30 a minute.' });
+		expect(sent[31]).toMatchObject({ type: 'ERROR', message: 'later' });
+	});
+
+	it('counts exceptions against the same cap', async () => {
+		vi.spyOn(Date, 'now').mockReturnValue(1000000);
+
+		for (let i = 0; i < 40; i++)
+			service.exception('Clazz', 'method', new Error('boom'), 'cid');
+		await flush();
+
+		expect(sent).toHaveLength(30);
+	});
+
+	it.each([
+		[ 'throws', () => { throw new Error('down'); } ],
+		[ 'rejects', async () => { throw new Error('down'); } ]
+	])('swallows a remote send that %s', async (name, logger) => {
+		service._serviceUtility = { logger };
+
+		expect(() => service.error('Clazz', 'method', 'message', null, 'cid')).not.toThrow();
+		await flush();
+	});
 });
