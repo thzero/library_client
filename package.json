@@ -1,11 +1,11 @@
 {
   "name": "@thzero/library_client",
   "type": "module",
-  "version": "0.19.13",
+  "version": "0.19.14",
   "version_major": 0,
   "version_minor": 19,
-  "version_patch": 13,
-  "version_date": "12/05/2026",
+  "version_patch": 14,
+  "version_date": "12/09/2026",
   "description": "An opinionated library of common functionality to bootstrap a VueJs based SPA application.",
   "author": "thZero",
   "author_url": "https://www.thzero.com",
@@ -40,7 +40,7 @@
     "dompurify": "^3.5.1",
     "easy-rbac": "^4.0.0",
     "highlight.js": "^11.12.0",
-    "marked": "^18.4.0",
+    "marked": "^18.4.1",
     "mitt": "^3.0.1"
   },
   "peerDependencies": {
