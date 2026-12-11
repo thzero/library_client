@@ -1,11 +1,11 @@
 {
   "name": "@thzero/library_client",
   "type": "module",
-  "version": "0.19.14",
+  "version": "0.19.15",
   "version_major": 0,
   "version_minor": 19,
-  "version_patch": 14,
-  "version_date": "12/09/2026",
+  "version_patch": 15,
+  "version_date": "12/11/2026",
   "description": "An opinionated library of common functionality to bootstrap a VueJs based SPA application.",
   "author": "thZero",
   "author_url": "https://www.thzero.com",
@@ -51,7 +51,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^10",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "vitest": "^5.1.2"
   }
 }
