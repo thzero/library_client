@@ -1,6 +1,6 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import CommunicationService from '@thzero/library_client/service/communication';
+import CommunicationService from '@thzero/library_client/service/communication.js';
 
 class RestCommunicationService extends CommunicationService {
 	constructor() {

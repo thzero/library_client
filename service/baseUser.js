@@ -1,8 +1,8 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import NotImplementedError from '@thzero/library_common/errors/notImplemented';
+import NotImplementedError from '@thzero/library_common/errors/notImplemented.js';
 
-import ExternalService from '@thzero/library_client/service/external';
+import ExternalService from '@thzero/library_client/service/external.js';
 
 class BaseUserService extends ExternalService {
 	constructor() {

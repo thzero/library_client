@@ -1,6 +1,6 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import ExternalService from '@thzero/library_client/service/external';
+import ExternalService from '@thzero/library_client/service/external.js';
 
 class RestExternalService extends ExternalService {
 	constructor() {

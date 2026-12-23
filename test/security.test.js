@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import SecurityService from '../service/security';
+import SecurityService from '../service/security.js';
 
 // a subject can do exactly what its grants list says
 const grants = {

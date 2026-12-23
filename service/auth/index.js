@@ -1,8 +1,8 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import NotImplementedError from '@thzero/library_common/errors/notImplemented';
+import NotImplementedError from '@thzero/library_common/errors/notImplemented.js';
 
-import Service from '@thzero/library_client/service/index';
+import Service from '@thzero/library_client/service/index.js';
 
 class BaseAuthService extends Service {
 	constructor() {

@@ -1,6 +1,6 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import RestExternalService from '@thzero/library_client/service/externalRest';
+import RestExternalService from '@thzero/library_client/service/externalRest.js';
 
 class UsageMetricsService extends RestExternalService {
 	async listing(correlationId, params) {

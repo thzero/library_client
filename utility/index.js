@@ -1,4 +1,4 @@
-import LibraryMomentUtility from '@thzero/library_common/utility/moment';
+import LibraryMomentUtility from '@thzero/library_common/utility/moment.js';
 
 class LibraryClientUtility {
 	static isDebug = false;

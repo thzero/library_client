@@ -1,6 +1,6 @@
-import NotImplementedError from '@thzero/library_common/errors/notImplemented';
+import NotImplementedError from '@thzero/library_common/errors/notImplemented.js';
 
-import BaseAuthService from '@thzero/library_client/service/auth/index';
+import BaseAuthService from '@thzero/library_client/service/auth/index.js';
 
 class UserAuthService extends BaseAuthService {
 	constructor() {

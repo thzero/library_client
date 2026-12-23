@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import Response from '@thzero/library_common/response';
+import Response from '@thzero/library_common/response/index.js';
 
-import BaseUserService from '../service/baseUser';
+import BaseUserService from '../service/baseUser.js';
 
 const create = () => {
 	const service = new BaseUserService();

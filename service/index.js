@@ -1,7 +1,7 @@
 
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import Response from '@thzero/library_common/response';
+import Response from '@thzero/library_common/response/index.js';
 
 class Service {
 	constructor() {

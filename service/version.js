@@ -1,8 +1,8 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import NotImplementedError from '@thzero/library_common/errors/notImplemented';
+import NotImplementedError from '@thzero/library_common/errors/notImplemented.js';
 
-import RestExternalService from '@thzero/library_client/service/externalRest';
+import RestExternalService from '@thzero/library_client/service/externalRest.js';
 
 class ApiVersionService extends RestExternalService {
 	async version(correlationId) {

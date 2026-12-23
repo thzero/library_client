@@ -1,23 +1,23 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryCommonUtility from '@thzero/library_common/utility/index';
-import LibraryMomentUtility from '@thzero/library_common/utility/moment';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
+import LibraryMomentUtility from '@thzero/library_common/utility/moment.js';
 
-import injector from '@thzero/library_common/utility/injector';
+import injector from '@thzero/library_common/utility/injector.js';
 
-import NotImplementedError from '@thzero/library_common/errors/notImplemented';
+import NotImplementedError from '@thzero/library_common/errors/notImplemented.js';
 
-import configService from '@thzero/library_client/service/config';
-import cryptoService from '@thzero/library_client/service/crypto';
-import featuresService from '@thzero/library_client/service/features';
-import loggerService from '@thzero/library_client/service/logger';
-import markupParserService from '@thzero/library_client/service/markupParser';
-import newsService from '@thzero/library_client/service/news';
-import plansService from '@thzero/library_client/service/plans';
-import usageMetricsService from '@thzero/library_client/service/usageMetrics';
-import utilityService from '@thzero/library_client/service/utility';
+import configService from '@thzero/library_client/service/config.js';
+import cryptoService from '@thzero/library_client/service/crypto.js';
+import featuresService from '@thzero/library_client/service/features.js';
+import loggerService from '@thzero/library_client/service/logger.js';
+import markupParserService from '@thzero/library_client/service/markupParser.js';
+import newsService from '@thzero/library_client/service/news.js';
+import plansService from '@thzero/library_client/service/plans.js';
+import usageMetricsService from '@thzero/library_client/service/usageMetrics.js';
+import utilityService from '@thzero/library_client/service/utility.js';
 
-import ServicesBaseBoot from '@thzero/library_client/boot/baseServices';
+import ServicesBaseBoot from '@thzero/library_client/boot/baseServices.js';
 
 class RootServicesBaseBoot extends ServicesBaseBoot {
 	async execute(framework) {

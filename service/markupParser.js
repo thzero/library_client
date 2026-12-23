@@ -9,7 +9,7 @@
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 
-import Service from '@thzero/library_client/service/index';
+import Service from '@thzero/library_client/service/index.js';
 
 // ['javascript'].forEach((langName) => {
 // 	// Using require() here because import() support hasn't landed in Webpack yet

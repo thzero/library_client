@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import CryptoService from '../service/crypto';
-import Service from '../service/index';
+import CryptoService from '../service/crypto.js';
+import Service from '../service/index.js';
 
 describe('Service._validate', () => {
 	it('passes the enforcer key through to validateEx', async () => {

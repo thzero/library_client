@@ -1,4 +1,4 @@
-import BaseBoot from '@thzero/library_client/boot/base';
+import BaseBoot from '@thzero/library_client/boot/base.js';
 
 class i18nBaseBoot extends BaseBoot {
 }

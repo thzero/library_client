@@ -1,13 +1,13 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryCommonUtility from '@thzero/library_common/utility';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import injector from '@thzero/library_common/utility/injector';
+import injector from '@thzero/library_common/utility/injector.js';
 
-import adminNewsService from '@thzero/library_client/service/admin/news';
-import adminUsersService from '@thzero/library_client/service/admin/users';
+import adminNewsService from '@thzero/library_client/service/admin/news.js';
+import adminUsersService from '@thzero/library_client/service/admin/users.js';
 
-import ServicesBaseBoot from '@thzero/library_client/boot/baseServices';
+import ServicesBaseBoot from '@thzero/library_client/boot/baseServices.js';
 
 class AdminServicesBaseBoot extends ServicesBaseBoot {
 	constructor() {

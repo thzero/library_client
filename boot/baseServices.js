@@ -1,8 +1,8 @@
-import LibraryCommonUtility from '@thzero/library_common/utility';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import injector from '@thzero/library_common/utility/injector';
+import injector from '@thzero/library_common/utility/injector.js';
 
-import BaseBoot from '@thzero/library_client/boot/base';
+import BaseBoot from '@thzero/library_client/boot/base.js';
 
 class ServicesBaseBoot extends BaseBoot {
 	constructor() {
