@@ -1,6 +1,6 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import Service from '@thzero/library_client/service/index';
+import Service from '@thzero/library_client/service/index.js';
 
 class ExternalService extends Service {
 	constructor() {

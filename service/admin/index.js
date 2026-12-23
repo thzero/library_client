@@ -1,11 +1,11 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryCommonUtility from '@thzero/library_common/utility/index';
-import LibraryMomentUtility from '@thzero/library_common/utility/moment';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
+import LibraryMomentUtility from '@thzero/library_common/utility/moment.js';
 
-import NotImplementedError from '@thzero/library_common/errors/notImplemented';
+import NotImplementedError from '@thzero/library_common/errors/notImplemented.js';
 
-import RestExternalService from '@thzero/library_client/service/externalRest';
+import RestExternalService from '@thzero/library_client/service/externalRest.js';
 
 class AdminService extends RestExternalService {
 	async create(correlationId, value) {

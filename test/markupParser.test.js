@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 
-import MarkupParserService from '../service/markupParser';
+import MarkupParserService from '../service/markupParser.js';
 
 describe('MarkupParserService.render', () => {
 	const service = new MarkupParserService();

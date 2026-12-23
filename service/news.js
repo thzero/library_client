@@ -1,8 +1,8 @@
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryMomentUtility from '@thzero/library_common/utility/moment';
+import LibraryMomentUtility from '@thzero/library_common/utility/moment.js';
 
-import RestExternalService from '@thzero/library_client/service/externalRest';
+import RestExternalService from '@thzero/library_client/service/externalRest.js';
 
 class NewsService extends RestExternalService {
 	async latest(correlationId) {

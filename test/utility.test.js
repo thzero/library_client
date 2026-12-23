@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import UtilityService from '../service/utility';
+import UtilityService from '../service/utility.js';
 
 describe('UtilityService.logger', () => {
 	it('marks its request so a failure is not logged remotely again', async () => {

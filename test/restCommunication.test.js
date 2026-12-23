@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import RestCommunicationService from '../service/restCommunication';
+import RestCommunicationService from '../service/restCommunication.js';
 
 const create = (currentUser) => {
 	const service = new RestCommunicationService();

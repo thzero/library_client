@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import LoggerService from '../service/logger';
+import LoggerService from '../service/logger.js';
 
 describe('LoggerService', () => {
 	let service;

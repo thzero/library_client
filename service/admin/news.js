@@ -1,4 +1,4 @@
-import AdminService from '@thzero/library_client/service/admin';
+import AdminService from '@thzero/library_client/service/admin/index.js';
 
 class NewsAdminService extends AdminService {
 	_urlFragment() {

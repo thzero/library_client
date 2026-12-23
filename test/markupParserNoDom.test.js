@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import MarkupParserService from '../service/markupParser';
+import MarkupParserService from '../service/markupParser.js';
 
 describe('MarkupParserService.render without a DOM', () => {
 	it('escapes the output instead of returning unsanitized html', () => {
